@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="Foto belum tersedia">
+  <rect width="800" height="520" fill="#e8f1f8" />
+  <rect x="32" y="32" width="736" height="456" rx="12" fill="none" stroke="#b8cbdb" stroke-width="2" stroke-dasharray="10 8" />
+  <g fill="none" stroke="#50677b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+    <path d="M310 295l58-72 48 56 34-42 60 58H310z" />
+    <circle cx="465" cy="195" r="18" />
+  </g>
+  <text x="400" y="352" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600" fill="#163d5a">
+    Foto belum tersedia
+  </text>
+  <text x="400" y="382" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#50677b">
+    Jelajah Banyumas
+  </text>
+</svg>
