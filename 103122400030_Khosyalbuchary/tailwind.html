@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Seduh - Coffee Shop (Tailwind CSS)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#faf6f1] text-[#3b2a20] font-sans">
+
+    <!-- Topbar -->
+    <div class="bg-[#2f1c12] text-white py-2 text-xs">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <div>Jl. Jenderal Soedirman No. 88, Purwokerto &nbsp;|&nbsp; Buka 08.00 - 23.00 WIB</div>
+            <span class="bg-amber-400 text-[#2f1c12] font-semibold px-3 py-0.5 rounded-full">Freshly Roasted Daily</span>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-[#eadcc9] sticky top-0 z-10 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap justify-between items-center gap-4">
+            <a href="#beranda" class="text-xl font-bold flex items-center gap-2 text-[#6f4528]">
+                <span>Ruang <span class="text-[#2f1c12]">Seduh</span></span>
+                <span class="text-xs font-medium bg-[#f0e3d4] text-[#5c3820] border border-[#dfc8b0] px-2.5 py-0.5 rounded-full">Tailwind</span>
+            </a>
+            <div class="flex flex-wrap items-center gap-6 text-sm font-medium text-[#3b2a20]">
+                <a href="#beranda" class="hover:text-[#6f4528] transition">Beranda</a>
+                <a href="#menu" class="hover:text-[#6f4528] transition">Menu Favorit</a>
+                <a href="#tentang" class="hover:text-[#6f4528] transition">Tentang Kami</a>
+                <a href="#lokasi" class="hover:text-[#6f4528] transition">Lokasi</a>
+            </div>
+            <a href="#menu" class="bg-[#6f4528] hover:bg-[#4a2e1d] text-white text-sm font-medium px-5 py-2 rounded-full transition">
+                Pesan Sekarang
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="py-16 bg-white border-b border-[#eadcc9]">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="inline-block bg-[#f0e3d4] text-[#5c3820] border border-[#dfc8b0] text-xs font-medium px-3.5 py-1.5 rounded-full mb-4">
+                    Local Coffee Roastery &amp; Slow Bar
+                </span>
+                <h1 class="text-4xl lg:text-5xl font-bold leading-tight text-[#2f1c12] mb-4">
+                    Nikmati Secangkir <span class="text-[#6f4528]">Kopi Pilihan</span> untuk Harimu
+                </h1>
+                <p class="text-stone-600 text-base leading-relaxed mb-7">
+                    Diseduh dari biji kopi nusantara pilihan dengan suasana hangat dan nyaman untuk bekerja, berdiskusi, maupun sekadar melepas penat.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="#menu" class="bg-[#6f4528] hover:bg-[#4a2e1d] text-white text-sm font-semibold px-6 py-3 rounded-full transition">
+                        Lihat Menu &rarr;
+                    </a>
+                    <a href="#lokasi" class="border border-stone-300 text-stone-700 hover:bg-stone-100 text-sm font-semibold px-6 py-3 rounded-full transition">
+                        Cek Lokasi
+                    </a>
+                </div>
+            </div>
+            <div>
+                <div class="bg-[#4a2e1d] text-white rounded-2xl shadow-lg p-7">
+                    <span class="inline-block bg-amber-400 text-[#2f1c12] text-xs font-bold px-3 py-1 rounded-full mb-3">Best Seller</span>
+                    <h3 class="text-2xl font-bold mb-1">Es Kopi Susu Gula Aren</h3>
+                    <p class="text-amber-100/80 text-sm mb-5">Espresso house blend, susu segar creamy, dan gula aren organik.</p>
+                    <div class="flex justify-between items-center pt-4 border-t border-white/20">
+                        <span class="text-2xl font-bold">Rp 18.000</span>
+                        <span class="text-xs text-amber-100/75">Tersedia Iced / Hot</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Favorit -->
+    <section id="menu" class="py-16">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-[#2f1c12] mb-2">Menu Favorit</h2>
+                <p class="text-stone-600 text-sm">Pilihan minuman dan camilan yang paling sering dipesan</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white border border-[#eadcc9] rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition flex flex-col">
+                    <span class="self-start bg-[#f0e3d4] text-[#5c3820] border border-[#dfc8b0] text-xs font-medium px-3 py-0.5 rounded-full mb-3">Coffee</span>
+                    <h3 class="text-lg font-bold text-[#2f1c12] mb-1">Caramel Latte</h3>
+                    <p class="text-stone-600 text-sm flex-grow mb-4">Perpaduan espresso lembut, susu steamed, dan sirup karamel manis gurih.</p>
+                    <p class="font-bold text-[#6f4528]">Rp 24.000</p>
+                </div>
+                <div class="bg-white border border-[#eadcc9] rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition flex flex-col">
+                    <span class="self-start bg-[#f0e3d4] text-[#5c3820] border border-[#dfc8b0] text-xs font-medium px-3 py-0.5 rounded-full mb-3">Non-Coffee</span>
+                    <h3 class="text-lg font-bold text-[#2f1c12] mb-1">Matcha Cream</h3>
+                    <p class="text-stone-600 text-sm flex-grow mb-4">Matcha Uji autentik dipadukan dengan susu dingin dan foam lembut.</p>
+                    <p class="font-bold text-[#6f4528]">Rp 25.000</p>
+                </div>
+                <div class="bg-white border border-[#eadcc9] rounded-2xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition flex flex-col">
+                    <span class="self-start bg-[#f0e3d4] text-[#5c3820] border border-[#dfc8b0] text-xs font-medium px-3 py-0.5 rounded-full mb-3">Pastry</span>
+                    <h3 class="text-lg font-bold text-[#2f1c12] mb-1">Butter Croissant</h3>
+                    <p class="text-stone-600 text-sm flex-grow mb-4">Croissant panggang renyah di luar dan lembut berlapis di dalam.</p>
+                    <p class="font-bold text-[#6f4528]">Rp 16.000</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="tentang" class="py-14 bg-white border-t border-b border-[#eadcc9]">
+        <div class="max-w-2xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-[#2f1c12] mb-3">Tentang Ruang Seduh</h2>
+            <p class="text-stone-600 text-sm leading-relaxed">
+                Berawal dari kecintaan pada kopi lokal, Ruang Seduh hadir sebagai ruang singgah yang nyaman dengan Wi-Fi cepat, colokan di setiap meja, dan racikan kopi yang konsisten setiap hari.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer / Lokasi -->
+    <footer id="lokasi" class="bg-[#2f1c12] text-white py-5 text-xs">
+        <div class="max-w-6xl mx-auto px-4 flex flex-wrap justify-between items-center gap-2">
+            <div>&copy; 2026 Ruang Seduh Coffee Shop. Dibuat dengan <strong>Tailwind CSS</strong>.</div>
+            <div>Instagram: @ruangseduh.id &nbsp;|&nbsp; Purwokerto, Jawa Tengah</div>
+        </div>
+    </footer>
+
+</body>
+</html>
