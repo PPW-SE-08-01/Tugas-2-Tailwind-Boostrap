@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Sumber dan lisensi foto yang digunakan di Jelajah Banyumas." />
+    <title>Kredit Foto — Jelajah Banyumas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['DM Sans', 'Segoe UI', 'sans-serif'],
+              display: ['Playfair Display', 'Georgia', 'serif'],
+            },
+            colors: {
+              jb: {
+                950: '#102a43', 900: '#163d5a', 800: '#1d4e73', 700: '#2563a4',
+                600: '#3678b8', 100: '#e8f1f8', 50: '#f3f7fb', muted: '#50677b',
+                border: '#d8e3ec', surface: '#f8fafc',
+              },
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <body id="top" class="min-h-screen flex flex-col bg-jb-surface text-[#21384e] font-sans antialiased">
+    <header class="bg-jb-950 relative z-20">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-8 border-b border-[#d6e8f7]/15">
+        <div class="min-h-[80px] md:min-h-[92px] flex items-center justify-between gap-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-white shrink-0" aria-label="Jelajah Banyumas, beranda">
+            <span class="grid w-[39px] h-[39px] place-items-center rounded-full bg-jb-100 text-jb-900" aria-hidden="true">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <path d="M4 25.5 13 11l5.2 8 3.8-5.5L32 29H4v-3.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="m4 29 9.2-8 5.2 4 5.1-5 8.5 9H4Z" fill="currentColor" opacity=".35" />
+                <circle cx="26.5" cy="9.5" r="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="grid leading-none gap-0.5">
+              <strong class="font-display text-[20px] tracking-tight">Jelajah</strong>
+              <span class="text-[9px] font-bold tracking-[2.1px]">BANYUMAS</span>
+            </span>
+          </a>
+          <button id="menuToggle" type="button" class="md:hidden p-2 rounded border border-[#d6e8f7]/30 text-[#d6e8f7]" aria-label="Toggle navigasi" aria-expanded="false" aria-controls="mainNav">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+          </button>
+          <nav class="hidden md:flex items-center gap-7 lg:gap-10" aria-label="Navigasi utama">
+            <a href="index.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Beranda</a>
+            <a href="destinasi.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Destinasi</a>
+            <a href="tentang.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Tentang Banyumas</a>
+            <a href="rencana-kunjungan.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Rencana kunjungan</a>
+          </nav>
+        </div>
+        <nav id="mainNav" class="hidden md:hidden pb-4 flex flex-col gap-3" aria-label="Navigasi mobile">
+          <a href="index.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Beranda</a>
+          <a href="destinasi.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Destinasi</a>
+          <a href="tentang.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Tentang Banyumas</a>
+          <a href="rencana-kunjungan.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Rencana kunjungan</a>
+        </nav>
+      </div>
+    </header>
+    <main class="flex-1">
+      <section class="py-16 md:py-24 bg-jb-50 min-h-[70vh]">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+          <div class="mb-8">
+            <p class="text-jb-700 text-[10px] font-extrabold tracking-[1.8px] uppercase mb-3">SUMBER ASET VISUAL</p>
+            <h1 class="font-display text-[34px] md:text-[48px] font-medium leading-[1.12] tracking-[-1.2px] text-jb-950 mb-3">Kredit foto</h1>
+            <p class="text-jb-muted text-[13.5px] leading-[1.8] max-w-[520px]">Sumber dan lisensi foto destinasi serta kuliner yang digunakan di website ini.</p>
+          </div>
+          <div class="grid gap-4">
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/destinations/curug-ceheng.jpg" alt="Curug Ceheng di Kecamatan Sumbang" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Curug Ceheng</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Curug_Ceheng_.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">FatonyRoyhan</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Curug_Ceheng_.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC BY-SA 4.0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/destinations/curug-bayan.jpg" alt="Curug Bayan di Baturraden" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Curug Bayan (2026) 01</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Curug_Bayan_(2026)_01.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Medelam</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Curug_Bayan_(2026)_01.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC BY-SA 4.0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/mendoan.jpg" alt="Tempe mendoan dengan cabai di atas alas daun pisang" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Mendoan</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Mendoan.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Hersy ardianty a</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Mendoan.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC BY-SA 4.0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/soto-sokaraja.jpg" alt="Semangkuk soto Sokaraja dengan kuah dan pelengkap" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Soto Sokaraja</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Soto_Sokaraja.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Midori</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Soto_Sokaraja.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC BY-SA 3.0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/getuk-goreng.jpg" alt="Getuk goreng khas Sokaraja dalam sebuah tampah" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Getuk goreng Sokaraja</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Getuk_goreng_Sokaraja.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Midori</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Getuk_goreng_Sokaraja.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC BY-SA 3.0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/nopia.jpg" alt="Nopia tersaji di atas piring" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Nopia Potong</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Nopia_Potong.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Indonesiagood</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Nopia_Potong.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC BY 4.0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+            <article class="flex flex-col sm:flex-row sm:items-center gap-5 p-4 border border-jb-border rounded-[5px] bg-jb-surface">
+              <img src="images/culinary-klanting.jpg" alt="Klanting berbahan singkong berbentuk rantai" loading="lazy" class="w-full sm:w-[160px] h-[160px] sm:h-[112px] rounded-[3px] object-cover shrink-0" />
+              <div class="min-w-0">
+                <h2 class="font-display text-[20px] font-medium text-jb-900 mb-2">Klanting</h2>
+                <p class="text-[12.5px] text-jb-muted mb-1">Karya: <a href="https://commons.wikimedia.org/wiki/File:Klanting.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Ifah36</a></p>
+                <p class="text-[12.5px] text-jb-muted mb-2">Sumber: <a href="https://commons.wikimedia.org/wiki/File:Klanting.jpg" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noreferrer" class="text-jb-700 underline underline-offset-2 hover:text-jb-900">CC0</a></p>
+                <p class="text-[10.5px] text-jb-muted">Ukuran gambar disesuaikan untuk tampilan website.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="bg-jb-950 text-[#d1e0ed]">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+        <div class="min-h-[102px] py-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#d6e8f7]/15">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-white">
+            <span class="grid w-[39px] h-[39px] place-items-center rounded-full bg-jb-100 text-jb-900" aria-hidden="true">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <path d="M4 25.5 13 11l5.2 8 3.8-5.5L32 29H4v-3.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="m4 29 9.2-8 5.2 4 5.1-5 8.5 9H4Z" fill="currentColor" opacity=".35" />
+                <circle cx="26.5" cy="9.5" r="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="grid leading-none gap-0.5">
+              <strong class="font-display text-[20px] tracking-tight">Jelajah</strong>
+              <span class="text-[9px] font-bold tracking-[2.1px]">BANYUMAS</span>
+            </span>
+          </a>
+          <p class="text-[12px] text-[#d1e0ed]">Ruang kecil untuk merencanakan perjalanan besar.</p>
+          <a href="#top" class="inline-flex items-center gap-2 text-[12px] font-semibold text-[#d6e8f7] hover:text-white">Kembali ke atas <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="py-4 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#a9bfd2]">
+          <span>© <span class="js-year">2026</span> Jelajah Banyumas</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="kredit-foto.html" class="text-[#d1e0ed] hover:text-white underline underline-offset-2">Kredit foto</a>
+            <span>Dibuat dengan rasa ingin tahu.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.getElementById('menuToggle')?.addEventListener('click', function () {
+        const nav = document.getElementById('mainNav')
+        const expanded = this.getAttribute('aria-expanded') === 'true'
+        this.setAttribute('aria-expanded', String(!expanded))
+        nav.classList.toggle('hidden')
+      })
+      document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear() })
+    </script>
+  </body>
+</html>

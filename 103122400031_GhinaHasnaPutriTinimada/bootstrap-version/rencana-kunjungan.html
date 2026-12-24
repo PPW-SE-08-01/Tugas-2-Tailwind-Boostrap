@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Rencanakan kunjungan wisata dan kuliner pilihanmu di Banyumas." />
+    <title>Rencana Kunjungan — Jelajah Banyumas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body id="top">
+    <header class="site-header">
+      <nav class="navbar navbar-expand-md navbar-dark py-2" aria-label="Navigasi utama">
+        <div class="container container-jb">
+          <a class="jb-brand" href="index.html" aria-label="Jelajah Banyumas, beranda">
+            <span class="jb-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M4 25.5 13 11l5.2 8 3.8-5.5L32 29H4v-3.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="m4 29 9.2-8 5.2 4 5.1-5 8.5 9H4Z" fill="currentColor" opacity=".35" />
+                <circle cx="26.5" cy="9.5" r="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="jb-brand-copy">
+              <strong>Jelajah</strong>
+              <span>BANYUMAS</span>
+            </span>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigasi">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto gap-md-4 pt-3 pt-md-0">
+              <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+              <li class="nav-item"><a class="nav-link" href="destinasi.html">Destinasi</a></li>
+              <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Banyumas</a></li>
+              <li class="nav-item"><a class="nav-link active" aria-current="page" href="rencana-kunjungan.html">Rencana kunjungan</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <section class="section-blue-50" style="min-height: 70vh">
+        <div class="container container-jb">
+          <div class="mb-4 mx-auto" style="max-width: 940px">
+            <p class="eyebrow">PERJALANAN PILIHANMU</p>
+            <h1 class="section-title">Rencanakan kunjungan</h1>
+            <p class="section-desc">Isi detail perjalanan dan pilih tempat yang ingin kamu jelajahi.</p>
+          </div>
+
+          <form id="visitPlanForm" class="visit-form-card mx-auto p-4 p-md-5" novalidate>
+            <div id="errorSummary" class="alert alert-danger d-none small" role="alert">
+              Periksa kembali isian yang ditandai sebelum membuat rencana.
+            </div>
+
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold small" style="color:#163d5a" for="visitorName">Nama pengunjung</label>
+                <input class="form-control" id="visitorName" name="visitorName" type="text" autocomplete="name" required />
+                <div class="text-danger small mt-1 d-none" id="err-visitorName"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold small" style="color:#163d5a" for="visitDate">Tanggal kunjungan</label>
+                <input class="form-control" id="visitDate" name="visitDate" type="date" required />
+                <div class="text-danger small mt-1 d-none" id="err-visitDate"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold small" style="color:#163d5a" for="visitorCount">Jumlah pengunjung</label>
+                <input class="form-control" id="visitorCount" name="visitorCount" type="number" min="1" step="1" value="1" required />
+                <div class="text-danger small mt-1 d-none" id="err-visitorCount"></div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label fw-bold small" style="color:#163d5a" for="visitCategory">Kategori kunjungan</label>
+                <select class="form-select" id="visitCategory" name="category" required>
+                  <option value="">Pilih kategori</option>
+                  <option value="wisata">Wisata</option>
+                  <option value="kuliner">Kuliner</option>
+                  <option value="campuran">Wisata dan Kuliner</option>
+                </select>
+                <div class="text-danger small mt-1 d-none" id="err-category"></div>
+              </div>
+
+              <div class="col-12 mt-4">
+                <fieldset>
+                  <legend class="form-label fw-bold small mb-1" style="color:#163d5a">Destinasi yang ingin dikunjungi</legend>
+                  <p id="itemsHelp" class="small text-muted mb-3">Pilih satu atau beberapa item dari data wisata dan kuliner.</p>
+                  <div id="itemsGrid" class="row g-2"></div>
+                  <div class="text-danger small mt-2 d-none" id="err-selectedItemIds"></div>
+                </fieldset>
+              </div>
+
+              <div class="col-12 mt-3">
+                <label class="form-label fw-bold small" style="color:#163d5a" for="visitNotes">Catatan tambahan (opsional)</label>
+                <textarea class="form-control" id="visitNotes" name="notes" rows="4"></textarea>
+              </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <button class="btn btn-jb-primary" type="submit">Buat Rencana Kunjungan <span aria-hidden="true">→</span></button>
+              <button class="btn btn-jb-secondary" style="min-height:46px" type="button" id="resetBtn">Reset Form</button>
+            </div>
+          </form>
+
+          <section id="planSummary" class="visit-summary-card mx-auto mt-4 p-4 p-md-5 d-none" aria-live="polite"></section>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="container container-jb">
+        <div class="footer-top d-flex flex-wrap align-items-center justify-content-between gap-3 py-4">
+          <a class="jb-brand" href="index.html">
+            <span class="jb-brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none">
+                <path d="M4 25.5 13 11l5.2 8 3.8-5.5L32 29H4v-3.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="m4 29 9.2-8 5.2 4 5.1-5 8.5 9H4Z" fill="currentColor" opacity=".35" />
+                <circle cx="26.5" cy="9.5" r="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="jb-brand-copy">
+              <strong>Jelajah</strong>
+              <span>BANYUMAS</span>
+            </span>
+          </a>
+          <p class="mb-0 small" style="color: #d1e0ed">Ruang kecil untuk merencanakan perjalanan besar.</p>
+          <a class="footer-link" href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
+        </div>
+        <div class="footer-bottom d-flex flex-column flex-sm-row justify-content-between gap-2 py-3">
+          <span>© <span class="js-year">2026</span> Jelajah Banyumas</span>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="footer-link text-decoration-underline" style="font-size: 11px" href="kredit-foto.html">Kredit foto</a>
+            <span>Dibuat dengan rasa ingin tahu.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      document.querySelectorAll('.js-year').forEach((el) => { el.textContent = new Date().getFullYear() })
+      const catalog = [
+  {
+    "id": "baturraden",
+    "slug": "baturraden",
+    "type": "wisata",
+    "name": "Lokawisata Baturraden",
+    "location": "Kecamatan Baturraden",
+    "category": "Alam",
+    "description": "Kawasan wisata di lereng Gunung Slamet dengan suasana sejuk dan beragam daya tarik alam.",
+    "details": "Lokawisata Baturraden berada di lereng Gunung Slamet. Sumber resmi menyebut suasana asri dan sejuk serta daya tarik berupa air terjun, sumber mata air hangat, dan kolam renang.",
+    "highlights": [
+      "Berada di lereng Gunung Slamet",
+      "Air terjun",
+      "Sumber mata air hangat",
+      "Kolam renang"
+    ],
+    "image": "images/baturraden.jpg",
+    "imageAlt": "Pemandangan kawasan wisata Baturraden",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/lokawisata-baturraden"
+  },
+  {
+    "id": "curug-jenggala",
+    "slug": "curug-jenggala",
+    "type": "wisata",
+    "name": "Curug Jenggala",
+    "location": "Dusun Kalipagu",
+    "category": "Alam",
+    "description": "Air terjun yang dikelilingi hutan pinus, cocok untuk menikmati suasana alam yang asri.",
+    "details": "Curug Jenggala dikelilingi hutan pinus dan menawarkan suasana alam yang asri.",
+    "highlights": [
+      "Air terjun",
+      "Hutan pinus",
+      "Suasana alam yang asri"
+    ],
+    "image": "images/curug-jenggala.jpg",
+    "imageAlt": "Curug Jenggala",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://dolanbanyumas.banyumaskab.go.id/objek_wisata",
+    "verificationNote": "Entri dipertahankan dari katalog proyek. Halaman sumber yang dapat diakses saat audit hanya menampilkan kontak dinas, sehingga rincian entri ini belum terverifikasi melalui halaman tersebut."
+  },
+  {
+    "id": "telaga-sunyi",
+    "slug": "telaga-sunyi",
+    "type": "wisata",
+    "name": "Telaga Sunyi",
+    "location": "Kawasan Baturraden",
+    "category": "Alam",
+    "description": "Temukan ketenangan di telaga berair jernih yang tersembunyi di antara pepohonan.",
+    "details": "Telaga Sunyi memiliki air jernih dan suasana tenang di antara pepohonan.",
+    "highlights": [
+      "Telaga berair jernih",
+      "Pepohonan",
+      "Suasana tenang"
+    ],
+    "image": "images/telaga-sunyi.jpg",
+    "imageAlt": "Telaga Sunyi",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/telaga-sunyi"
+  },
+  {
+    "id": "curug-cipendok",
+    "slug": "curug-cipendok",
+    "type": "wisata",
+    "name": "Curug Cipendok",
+    "location": "Kecamatan Cilongok",
+    "category": "Alam",
+    "description": "Air terjun tinggi dengan panorama hutan yang sejuk di lereng Gunung Slamet.",
+    "details": "Curug Cipendok dikenal dengan air terjun tinggi dan panorama hutan di lereng Gunung Slamet.",
+    "highlights": [
+      "Air terjun tinggi",
+      "Panorama hutan",
+      "Lereng Gunung Slamet"
+    ],
+    "image": "images/curug-cipendok.jpg",
+    "imageAlt": "Curug Cipendok",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-cipendok"
+  },
+  {
+    "id": "pancuran-pitu",
+    "slug": "pancuran-pitu",
+    "type": "wisata",
+    "name": "Pancuran Pitu",
+    "location": "Lokawisata Baturraden",
+    "category": "Alam",
+    "description": "Rasakan suasana alami di pemandian air panas yang bersumber dari kawasan Gunung Slamet.",
+    "details": "Pancuran Pitu merupakan pemandian air panas dengan suasana alami di kawasan Gunung Slamet.",
+    "highlights": [
+      "Pemandian air panas",
+      "Suasana alami",
+      "Kawasan Gunung Slamet"
+    ],
+    "image": "images/pancuran-pitu.jpg",
+    "imageAlt": "Pancuran Pitu",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/sumber-air-panas-pancuran-tujuh"
+  },
+  {
+    "id": "museum-wayang",
+    "slug": "museum-wayang",
+    "type": "wisata",
+    "name": "Museum Wayang Sendang Mas",
+    "location": "Kecamatan Banyumas",
+    "category": "Budaya",
+    "description": "Kenali ragam koleksi wayang dan cerita budaya yang tumbuh di tanah Banyumas.",
+    "details": "Museum Wayang Sendang Mas menampilkan ragam koleksi wayang dan cerita budaya Banyumas.",
+    "highlights": [
+      "Koleksi wayang",
+      "Cerita budaya Banyumas"
+    ],
+    "image": "images/museum-wayang.jpg",
+    "imageAlt": "Museum Wayang Sendang Mas",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/museum-wayang-sendang-mas"
+  },
+  {
+    "id": "curug-ceheng",
+    "slug": "curug-ceheng",
+    "type": "wisata",
+    "name": "Curug Ceheng",
+    "location": "Kecamatan Sumbang",
+    "category": "Air terjun",
+    "description": "Air terjun di wilayah Sumbang yang dapat menjadi pilihan rekreasi alam bersama keluarga.",
+    "details": "Curug Ceheng berada di Kecamatan Sumbang. Portal resmi pariwisata Jawa Tengah menyebut kawasan ini sebagai wisata alam dan menggambarkannya sebagai tempat rekreasi yang diminati pengunjung.",
+    "highlights": [
+      "Wisata alam",
+      "Berada di Kecamatan Sumbang"
+    ],
+    "image": "images/destinations/curug-ceheng.jpg",
+    "imageAlt": "Curug Ceheng di Kecamatan Sumbang",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/destinasi-wisata/curug-ceheng",
+    "imageTitle": "Curug Ceheng",
+    "credit": "FatonyRoyhan",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curug_Ceheng_.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "curug-bayan",
+    "slug": "curug-bayan",
+    "type": "wisata",
+    "name": "Curug Bayan",
+    "location": "Baturraden",
+    "category": "Air terjun",
+    "description": "Air terjun dengan aliran air dan pepohonan di kawasan Baturraden.",
+    "details": "Curug Bayan merupakan salah satu air terjun di kawasan Baturraden. Sumber resmi menggambarkan aliran air yang jatuh di antara bebatuan dan pepohonan.",
+    "highlights": [
+      "Air terjun",
+      "Aliran air di antara bebatuan",
+      "Kawasan Baturraden"
+    ],
+    "image": "images/destinations/curug-bayan.jpg",
+    "imageAlt": "Curug Bayan di Baturraden",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-bayan",
+    "imageTitle": "Curug Bayan (2026) 01",
+    "credit": "Medelam",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Curug_Bayan_(2026)_01.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "curug-nangga",
+    "slug": "curug-nangga",
+    "type": "wisata",
+    "name": "Curug Nangga",
+    "location": "Desa Petahunan, Kecamatan Pekuncen",
+    "category": "Air terjun",
+    "description": "Air terjun bertingkat di Desa Petahunan, wilayah Pekuncen.",
+    "details": "Curug Nangga berada di Desa Petahunan, Kecamatan Pekuncen. Portal resmi pariwisata Jawa Tengah menyebut air terjun ini memiliki tujuh tingkatan.",
+    "highlights": [
+      "Tujuh tingkat air terjun",
+      "Berada di Desa Petahunan"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Curug Nangga belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-nangga"
+  },
+  {
+    "id": "hutan-pinus-limpakuwus",
+    "slug": "hutan-pinus-limpakuwus",
+    "type": "wisata",
+    "name": "Hutan Pinus Limpakuwus",
+    "location": "Kawasan Baturraden",
+    "category": "Alam",
+    "description": "Kawasan hutan pinus di Baturraden dengan suasana alam terbuka.",
+    "details": "Hutan Pinus Limpakuwus berada di kawasan wisata Baturraden. Portal resmi pariwisata Jawa Tengah menyebut kawasan hutan ini sebagai tujuan wisata dengan pemandangan alam.",
+    "highlights": [
+      "Hutan pinus",
+      "Kawasan Baturraden"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Hutan Pinus Limpakuwus belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/hutan-pinus-limpakuwus"
+  },
+  {
+    "id": "menara-teratai",
+    "slug": "menara-teratai",
+    "type": "wisata",
+    "name": "Menara Teratai",
+    "location": "Kecamatan Purwokerto Barat",
+    "category": "Rekreasi",
+    "description": "Menara di Purwokerto Barat yang menawarkan pemandangan kota dari ketinggian.",
+    "details": "Menara Teratai berlokasi di Kecamatan Purwokerto Barat. Sumber resmi pariwisata Jawa Tengah menyebut menara ini sebagai destinasi wisata dengan pemandangan Kota Purwokerto dari ketinggian.",
+    "highlights": [
+      "Pemandangan Kota Purwokerto",
+      "Menara ikonik"
+    ],
+    "image": "images/menara-teratai-hero.jpg",
+    "imageAlt": "Menara Teratai di Purwokerto",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/menara-teratai"
+  },
+  {
+    "id": "taman-botani-baturraden",
+    "slug": "taman-botani-baturraden",
+    "type": "wisata",
+    "name": "Taman Botani Baturraden",
+    "location": "Baturraden",
+    "category": "Taman",
+    "description": "Taman botani dengan koleksi tanaman hias dan area edukasi.",
+    "details": "Taman Botani Baturraden menyajikan beragam tanaman, termasuk anggrek, kaktus, bonsai, dan bromelia. Portal resmi pariwisata Jawa Tengah menyebut taman ini sebagai sarana edukasi tanaman hias.",
+    "highlights": [
+      "Koleksi tanaman hias",
+      "Sarana edukasi",
+      "Empat greenhouse"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Taman Botani Baturraden belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/taman-botani-baturraden"
+  },
+  {
+    "id": "taman-panemon",
+    "slug": "taman-panemon",
+    "type": "wisata",
+    "name": "Taman Panemon",
+    "location": "Desa Kebanggan, Kecamatan Sumbang",
+    "category": "Rekreasi keluarga",
+    "description": "Kolam rekreasi dengan konsep tepi pantai di Desa Kebanggan.",
+    "details": "Taman Panemon berada di Desa Kebanggan, Kecamatan Sumbang. Sumber resmi menjelaskan kolamnya memiliki konsep pantai dengan bagian tepi yang lebih dangkal.",
+    "highlights": [
+      "Kolam berkonsep pantai",
+      "Berada di Desa Kebanggan"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Taman Panemon belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/taman-panemon"
+  },
+  {
+    "id": "andhang-pangrenan",
+    "slug": "andhang-pangrenan",
+    "type": "wisata",
+    "name": "Taman Rekreasi Andhang Pangrenan",
+    "location": "Kecamatan Purwokerto Selatan",
+    "category": "Taman",
+    "description": "Taman rekreasi di Purwokerto Selatan dengan wahana bermain anak.",
+    "details": "Taman Rekreasi Andhang Pangrenan berada di Kecamatan Purwokerto Selatan. Portal resmi menyebut taman ini memiliki wahana bermain anak dan patung Bawor.",
+    "highlights": [
+      "Wahana bermain anak",
+      "Patung Bawor",
+      "Area taman"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Andhang Pangrenan belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/taman-rekreasi-andhang-pangrenan"
+  },
+  {
+    "id": "museum-jenderal-soedirman",
+    "slug": "museum-jenderal-soedirman",
+    "type": "wisata",
+    "name": "Museum Panglima Besar Jenderal Soedirman",
+    "location": "Purwokerto",
+    "category": "Sejarah",
+    "description": "Museum yang menampilkan diorama dan koleksi terkait perjuangan Jenderal Soedirman.",
+    "details": "Museum ini menyimpan diorama, foto perjuangan, dan duplikat peninggalan Jenderal Soedirman. Uraian portal resmi juga menyebut relief sejarah perjuangan kemerdekaan dan patung Jenderal Soedirman menunggang kuda.",
+    "highlights": [
+      "Diorama dan foto perjuangan",
+      "Relief sejarah",
+      "Patung Jenderal Soedirman"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Museum Jenderal Soedirman belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/museum-panglima-besar-jenderal-soedirman"
+  },
+  {
+    "id": "desa-wisata-karangsalam",
+    "slug": "desa-wisata-karangsalam",
+    "type": "wisata",
+    "name": "Desa Wisata Karangsalam",
+    "location": "Desa Karangsalam",
+    "category": "Desa wisata",
+    "description": "Desa wisata di lereng Gunung Slamet dengan beberapa air terjun alam.",
+    "details": "Desa Karangsalam berada di lereng Gunung Slamet. Portal resmi pariwisata Jawa Tengah menyebut Curug Telu, Curug Pelangi, dan Curug Lawang sebagai daya tarik alam di desa ini.",
+    "highlights": [
+      "Curug Telu",
+      "Curug Pelangi",
+      "Curug Lawang"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Desa Wisata Karangsalam belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/desa-wisata-karangsalam"
+  },
+  {
+    "id": "curug-telu",
+    "slug": "curug-telu",
+    "type": "wisata",
+    "name": "Curug Telu",
+    "location": "Desa Karangsalam",
+    "category": "Air terjun",
+    "description": "Air terjun di Desa Karangsalam yang disebut dalam informasi resmi desa wisata.",
+    "details": "Curug Telu merupakan salah satu air terjun yang disebut sebagai daya tarik Desa Karangsalam di lereng Gunung Slamet. Halaman detail khusus Curug Telu tidak tersedia pada portal yang diperiksa.",
+    "highlights": [
+      "Air terjun",
+      "Bagian dari kawasan Desa Karangsalam"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Curug Telu belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/desa-wisata-karangsalam",
+    "verificationNote": "Halaman detail khusus Curug Telu pada portal tersebut menampilkan 404."
+  },
+  {
+    "id": "the-village-purwokerto",
+    "slug": "the-village-purwokerto",
+    "type": "wisata",
+    "name": "The Village Purwokerto",
+    "location": "Purwokerto",
+    "category": "Rekreasi keluarga",
+    "description": "Tempat wisata bertema klasik Eropa dengan kanal dan wahana keluarga.",
+    "details": "The Village Purwokerto memiliki desain klasik Eropa. Portal resmi menyebut kanal dengan paddle boat, Bird Dome, wahana anak, dan food court.",
+    "highlights": [
+      "Desain klasik Eropa",
+      "Kanal dan paddle boat",
+      "Bird Dome"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto The Village Purwokerto belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/the-village-purwokerto"
+  },
+  {
+    "id": "pancuran-telu",
+    "slug": "pancuran-telu",
+    "type": "wisata",
+    "name": "Sumber Air Panas Pancuran Telu",
+    "location": "Kabupaten Banyumas",
+    "category": "Pemandian alam",
+    "description": "Sumber air panas yang memiliki tiga pancuran.",
+    "details": "Pancuran Telu adalah sumber air panas dengan tiga pancuran. Informasi portal resmi juga menyebut pemanfaatan air dan lumpur belerang di kawasan ini.",
+    "highlights": [
+      "Tiga pancuran air panas",
+      "Sumber air dan lumpur belerang"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Pancuran Telu belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/sumber-air-panas-pancuran-telu"
+  },
+  {
+    "id": "pemandian-kalibacin",
+    "slug": "pemandian-kalibacin",
+    "type": "wisata",
+    "name": "Pemandian Air Mineral Kalibacin",
+    "location": "Desa Tambaknegara, Kecamatan Rawalo",
+    "category": "Pemandian alam",
+    "description": "Pemandian air mineral di wilayah Rawalo, Banyumas.",
+    "details": "Pemandian Air Mineral Kalibacin berada di Desa Tambaknegara, Kecamatan Rawalo. Portal resmi pariwisata Jawa Tengah menyebut tempat ini sebagai daya tarik wisata air dengan kandungan belerang.",
+    "highlights": [
+      "Pemandian air mineral",
+      "Berada di Kecamatan Rawalo"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Kalibacin belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/pemandian-air-mineral-kalibacin"
+  },
+  {
+    "id": "mendoan",
+    "slug": "mendoan",
+    "type": "kuliner",
+    "name": "Tempe mendoan",
+    "category": "Kuliner",
+    "location": "Kabupaten Banyumas",
+    "description": "Tempe berbalut adonan tipis yang digoreng setengah matang, paling nikmat disantap hangat dengan sambal kecap.",
+    "details": "Mendoan dibuat dari tempe berbalut adonan tipis dan digoreng setengah matang. Makanan ini banyak dijumpai di wilayah Banyumasan.",
+    "highlights": [
+      "Tempe berbalut adonan tipis",
+      "Digoreng setengah matang",
+      "Disajikan dengan sambal kecap"
+    ],
+    "image": "images/mendoan.jpg",
+    "imageAlt": "Tempe mendoan dengan cabai di atas alas daun pisang",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/kuliner/mendoan",
+    "imageTitle": "Mendoan",
+    "credit": "Hersy ardianty a",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mendoan.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+  },
+  {
+    "id": "soto-sokaraja",
+    "slug": "soto-sokaraja",
+    "type": "kuliner",
+    "name": "Sroto Sokaraja",
+    "category": "Kuliner",
+    "location": "Sokaraja",
+    "description": "Sajian khas Sokaraja dengan ketupat, sambal kacang, tauge, dan kerupuk.",
+    "details": "Sroto Sokaraja berasal dari daerah Sokaraja. Portal resmi pariwisata Jawa Tengah menjelaskan sajiannya menggunakan ketupat, sambal kacang, tauge, dan kerupuk.",
+    "highlights": [
+      "Ketupat",
+      "Sambal kacang",
+      "Tauge dan kerupuk"
+    ],
+    "image": "images/soto-sokaraja.jpg",
+    "imageAlt": "Semangkuk soto Sokaraja dengan kuah dan pelengkap",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/kuliner/sroto-sokaraja",
+    "imageTitle": "Soto Sokaraja",
+    "credit": "Midori",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soto_Sokaraja.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "getuk-goreng",
+    "slug": "getuk-goreng",
+    "type": "kuliner",
+    "name": "Getuk goreng",
+    "category": "Kuliner",
+    "location": "Sokaraja",
+    "description": "Olahan singkong manis dari Sokaraja yang digoreng hingga bagian luarnya kecokelatan.",
+    "details": "Getuk goreng adalah olahan singkong manis dari Sokaraja yang digoreng hingga bagian luarnya kecokelatan.",
+    "highlights": [
+      "Olahan singkong",
+      "Rasa manis",
+      "Bagian luar kecokelatan"
+    ],
+    "image": "images/getuk-goreng.jpg",
+    "imageAlt": "Getuk goreng khas Sokaraja dalam sebuah tampah",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/belanja/getuk-sokaraja",
+    "imageTitle": "Getuk goreng Sokaraja",
+    "credit": "Midori",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Getuk_goreng_Sokaraja.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+  },
+  {
+    "id": "nopia",
+    "slug": "nopia",
+    "type": "kuliner",
+    "name": "Nopia",
+    "category": "Kuliner",
+    "location": "Desa Pekunden, Kecamatan Banyumas",
+    "description": "Kue panggang berisi gula merah dengan kulit luar yang khas, cocok dibawa sebagai buah tangan.",
+    "details": "Nopia merupakan kue panggang berisi gula merah dengan kulit luar yang khas.",
+    "highlights": [
+      "Kue panggang",
+      "Isian gula merah",
+      "Kulit luar khas"
+    ],
+    "image": "images/nopia.jpg",
+    "imageAlt": "Nopia tersaji di atas piring",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/belanja/nopia",
+    "imageTitle": "Nopia Potong",
+    "credit": "Indonesiagood",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Nopia_Potong.jpg",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  {
+    "id": "sega-nyangku",
+    "slug": "sega-nyangku",
+    "type": "kuliner",
+    "name": "Sega Nyangku",
+    "category": "Kuliner",
+    "location": "Baturraden",
+    "description": "Sajian nasi dengan aneka lauk yang dihidangkan di atas daun nyangku.",
+    "details": "Sega Nyangku dapat dijumpai di kawasan Baturraden. Portal resmi pariwisata Jawa Tengah menjelaskan hidangannya terdiri dari nasi, oseng pakis, oseng kamijara, tempe bacem, dan lauk ayam atau daging, disajikan di atas daun nyangku.",
+    "highlights": [
+      "Nasi dan lauk tradisional",
+      "Disajikan di atas daun nyangku"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Sega Nyangku belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/kuliner/sega-nyangku"
+  },
+  {
+    "id": "keripik-tempe",
+    "slug": "keripik-tempe",
+    "type": "kuliner",
+    "name": "Keripik tempe",
+    "category": "Kuliner",
+    "location": "Kabupaten Banyumas",
+    "description": "Olahan tempe yang digoreng hingga kering dan dikenal sebagai oleh-oleh.",
+    "details": "Portal resmi pariwisata Jawa Tengah menjelaskan keripik tempe dibuat dari bahan yang juga digunakan untuk mendoan, tetapi digoreng hingga kering. Produk ini disebut tersedia sebagai makanan ringan dan oleh-oleh Banyumas.",
+    "highlights": [
+      "Berbahan tempe",
+      "Digoreng kering",
+      "Makanan ringan dan oleh-oleh"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto keripik tempe belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/belanja/keripik-tempe"
+  },
+  {
+    "id": "klanting",
+    "slug": "klanting",
+    "type": "kuliner",
+    "name": "Klanting",
+    "category": "Kuliner",
+    "location": "Kabupaten Banyumas",
+    "description": "Camilan berbahan singkong berbentuk angka delapan atau menyerupai rantai.",
+    "details": "Portal resmi pariwisata Jawa Tengah menyebut klanting sebagai makanan berbahan singkong yang berbentuk angka delapan atau menyerupai rantai, dengan rasa gurih dan asin.",
+    "highlights": [
+      "Berbahan singkong",
+      "Bentuk angka delapan atau rantai",
+      "Rasa gurih dan asin"
+    ],
+    "image": "images/culinary-klanting.jpg",
+    "imageAlt": "Klanting berbahan singkong berbentuk rantai",
+    "imageStatus": "verified-local",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/belanja/klanting",
+    "imageTitle": "Klanting",
+    "credit": "Ifah36",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Klanting.jpg",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "id": "tahu-karangsari",
+    "slug": "tahu-karangsari",
+    "type": "kuliner",
+    "name": "Tahu Karangsari",
+    "category": "Kuliner",
+    "location": "Karangsari, Cilongok",
+    "description": "Makanan khas yang disebut dalam informasi wisata Curug Cipendok.",
+    "details": "Tahu Karangsari disebut sebagai makanan khas yang dapat dibeli di kawasan wisata Curug Cipendok, Kecamatan Cilongok. Informasi resmi yang diperiksa tidak merinci bahan atau cara pembuatannya.",
+    "highlights": [
+      "Makanan khas Karangsari",
+      "Disebut dalam informasi kawasan Cilongok"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto Tahu Karangsari belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-cipendok"
+  },
+  {
+    "id": "cimplung",
+    "slug": "cimplung",
+    "type": "kuliner",
+    "name": "Cimplung",
+    "category": "Kuliner",
+    "location": "Kawasan Curug Cipendok, Cilongok",
+    "description": "Olahan singkong dan kelapa muda yang disebut dalam informasi wisata Cilongok.",
+    "details": "Portal resmi pariwisata Jawa Tengah menyebut cimplung sebagai singkong dan kelapa muda yang direbus dengan air nira, serta dapat dijumpai di kawasan Curug Cipendok.",
+    "highlights": [
+      "Singkong dan kelapa muda",
+      "Direbus dengan air nira"
+    ],
+    "image": "images/photo-pending.svg",
+    "imageAlt": "Placeholder netral; foto cimplung belum tersedia",
+    "imageStatus": "fallback-needs-photo",
+    "dataSourceUrl": "https://visitjawatengah.jatengprov.go.id/id/regency/kabupaten-banyumas/destinasi-wisata/curug-cipendok"
+  }
+]
+      const categoryLabels = { wisata: 'Wisata', kuliner: 'Kuliner', campuran: 'Wisata dan Kuliner' }
+      const d = new Date()
+      const today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')
+      document.getElementById('visitDate').min = today
+
+      let selectedIds = new Set()
+      const esc = (str) => String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]))
+
+      function renderOptions() {
+        const cat = document.getElementById('visitCategory').value
+        document.getElementById('itemsHelp').textContent = cat === 'campuran'
+          ? 'Pilih setidaknya satu item wisata dan satu kuliner.'
+          : 'Pilih satu atau beberapa item dari data wisata dan kuliner.'
+        const available = catalog.filter((item) => !cat || cat === 'campuran' || item.type === cat)
+        selectedIds = new Set([...selectedIds].filter((id) => available.some((item) => item.id === id)))
+        document.getElementById('itemsGrid').innerHTML = available.map((item) => {
+          const meta = (item.type === 'kuliner' ? 'Kuliner' : 'Wisata') + (item.location ? ' · ' + item.location : '')
+          const checked = selectedIds.has(item.id) ? 'checked' : ''
+          return '<div class="col-12 col-md-6">' +
+            '<label class="visit-option-card h-100">' +
+              '<input type="checkbox" class="form-check-input flex-shrink-0" value="' + esc(item.id) + '" ' + checked + ' />' +
+              '<span><strong class="d-block small" style="color:#163d5a">' + esc(item.name) + '</strong><span class="d-block" style="font-size:11px; color:#50677b">' + esc(meta) + '</span></span>' +
+            '</label>' +
+          '</div>'
+        }).join('')
+        document.querySelectorAll('#itemsGrid input[type="checkbox"]').forEach((cb) => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) selectedIds.add(cb.value)
+            else selectedIds.delete(cb.value)
+            clearError('selectedItemIds')
+            document.getElementById('planSummary').classList.add('d-none')
+          })
+        })
+      }
+
+      function clearError(field) {
+        const el = document.getElementById('err-' + field)
+        if (el) { el.textContent = ''; el.classList.add('d-none') }
+        const input = document.querySelector('[name="' + field + '"]')
+        if (input) input.classList.remove('is-invalid')
+      }
+
+      function showErrors(errors) {
+        const keys = Object.keys(errors)
+        document.getElementById('errorSummary').classList.toggle('d-none', keys.length === 0)
+        ;['visitorName', 'visitDate', 'visitorCount', 'category', 'selectedItemIds'].forEach((k) => {
+          const el = document.getElementById('err-' + k)
+          const input = document.querySelector('[name="' + k + '"]')
+          if (errors[k]) {
+            el.textContent = errors[k]
+            el.classList.remove('d-none')
+            if (input) input.classList.add('is-invalid')
+          } else {
+            el.textContent = ''
+            el.classList.add('d-none')
+            if (input) input.classList.remove('is-invalid')
+          }
+        })
+      }
+
+      document.getElementById('visitCategory').addEventListener('change', () => {
+        clearError('category')
+        clearError('selectedItemIds')
+        renderOptions()
+        document.getElementById('planSummary').classList.add('d-none')
+      })
+
+      ;['visitorName', 'visitDate', 'visitorCount', 'visitNotes'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', (e) => {
+          clearError(e.target.name)
+          document.getElementById('planSummary').classList.add('d-none')
+        })
+      })
+
+      document.getElementById('visitPlanForm').addEventListener('submit', (e) => {
+        e.preventDefault()
+        const visitorName = document.getElementById('visitorName').value.trim()
+        const visitDate = document.getElementById('visitDate').value
+        const visitorCount = Number(document.getElementById('visitorCount').value)
+        const category = document.getElementById('visitCategory').value
+        const notes = document.getElementById('visitNotes').value.trim()
+        const selectedItems = catalog.filter((item) => selectedIds.has(item.id))
+        const selectedTypes = new Set(selectedItems.map((i) => i.type))
+        const errors = {}
+
+        if (!visitorName) errors.visitorName = 'Nama pengunjung wajib diisi.'
+        if (!visitDate) errors.visitDate = 'Tanggal kunjungan wajib diisi.'
+        else if (visitDate < today) errors.visitDate = 'Tanggal kunjungan tidak boleh sebelum hari ini.'
+        if (!Number.isInteger(visitorCount) || visitorCount < 1) errors.visitorCount = 'Jumlah pengunjung minimal 1 orang.'
+        if (!category) errors.category = 'Pilih kategori kunjungan.'
+        if (selectedItems.length === 0) errors.selectedItemIds = 'Pilih setidaknya satu destinasi atau kuliner.'
+        else if ((category === 'wisata' && selectedTypes.has('kuliner')) || (category === 'kuliner' && selectedTypes.has('wisata'))) {
+          errors.selectedItemIds = 'Pilihan item harus sesuai dengan kategori kunjungan.'
+        } else if (category === 'campuran' && (!selectedTypes.has('wisata') || !selectedTypes.has('kuliner'))) {
+          errors.selectedItemIds = 'Untuk kategori wisata dan kuliner, pilih minimal satu item dari masing-masing kategori.'
+        }
+
+        showErrors(errors)
+        const summary = document.getElementById('planSummary')
+        if (Object.keys(errors).length > 0) {
+          summary.classList.add('d-none')
+          return
+        }
+
+        summary.innerHTML = '<p class="eyebrow mb-2">RENCANA TERSIMPAN DI HALAMAN INI</p>' +
+          '<h2 class="font-display h3 mb-4" style="color:#163d5a">Rencana kunjungan berhasil dibuat</h2>' +
+          '<dl class="row g-3 mb-0">' +
+            '<div class="col-12 col-sm-6"><dt class="small text-muted">Nama pengunjung</dt><dd class="mb-0">' + esc(visitorName) + '</dd></div>' +
+            '<div class="col-12 col-sm-6"><dt class="small text-muted">Tanggal kunjungan</dt><dd class="mb-0">' + esc(visitDate) + '</dd></div>' +
+            '<div class="col-12 col-sm-6"><dt class="small text-muted">Jumlah pengunjung</dt><dd class="mb-0">' + visitorCount + ' orang</dd></div>' +
+            '<div class="col-12 col-sm-6"><dt class="small text-muted">Kategori</dt><dd class="mb-0">' + esc(categoryLabels[category]) + '</dd></div>' +
+            '<div class="col-12"><dt class="small text-muted">Destinasi pilihan</dt><dd class="mb-0"><ul class="d-flex flex-wrap gap-3 list-unstyled mb-0 mt-1">' + selectedItems.map((i) => '<li class="badge rounded-pill" style="background:#e8f1f8; color:#1d4e73; font-weight:600">' + esc(i.name) + '</li>').join('') + '</ul></dd></div>' +
+            (notes ? '<div class="col-12"><dt class="small text-muted">Catatan</dt><dd class="mb-0">' + esc(notes) + '</dd></div>' : '') +
+          '</dl>'
+        summary.classList.remove('d-none')
+        summary.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+      })
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        document.getElementById('visitPlanForm').reset()
+        selectedIds = new Set()
+        showErrors({})
+        document.getElementById('planSummary').classList.add('d-none')
+        renderOptions()
+      })
+
+      renderOptions()
+    </script>
+  </body>
+</html>
