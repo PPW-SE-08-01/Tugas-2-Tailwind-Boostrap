@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Muhammad Rasyid Ridho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="custom.css" />
+    <link rel="icon" href="public/Logo.png" sizes="32x32" type="image/png" />
+  </head>
+  <body>
+    <header class="mobile-header d-md-none position-fixed top-0 start-0 end-0 d-flex align-items-center justify-content-between px-3">
+      <span class="fw-semibold">Rasyid Ridho</span>
+      <button id="menu-btn" aria-label="Toggle menu" class="menu-btn p-2 rounded-3">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+      </button>
+    </header>
+    <div id="overlay" class="sidebar-overlay d-none d-md-none position-fixed top-0 start-0 end-0 bottom-0"></div>
+
+    <aside id="sidebar" class="sidebar position-fixed top-0 bottom-0 start-0 d-flex flex-column">
+      <a href="index.html" class="d-flex align-items-center gap-3 px-4 py-4 text-decoration-none text-white sidebar-border-bottom">
+        <img src="public/Logo.png" alt="My Photo" width="48" height="48" class="rounded-circle object-fit-cover flex-shrink-0" />
+        <div class="overflow-hidden">
+          <p class="small fw-semibold mb-0 text-truncate">Muhammad Rasyid</p>
+          <p class="text-accent mb-0" style="font-size: 0.75rem;">Software Engineering Student</p>
+        </div>
+      </a>
+      <nav class="flex-grow-1 overflow-y-auto px-3 py-4">
+        <p class="menu-label px-3 mb-2 fw-semibold text-uppercase">Menu</p>
+        <div class="d-flex flex-column gap-1">
+          <a href="index.html" class="sidebar-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg><span>Profile</span></a>
+          <a href="education.html" class="sidebar-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342"/></svg><span>Education</span></a>
+          <a href="work.html" class="sidebar-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 00.75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 00-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0112 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 01-.673-.38m0 0A2.18 2.18 0 013 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 013.413-.387m7.5 0V5.25A2.25 2.25 0 0013.5 3h-3a2.25 2.25 0 00-2.25 2.25v.894m7.5 0a48.667 48.667 0 00-7.5 0"/></svg><span>Work Experience</span></a>
+          <a href="certificate.html" class="sidebar-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg><span>Certificate & Training</span></a>
+          <a href="contact.html" class="sidebar-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg><span>Contact</span></a>
+          <a href="register.html" aria-current="page" class="sidebar-nav-link d-flex align-items-center gap-3 rounded-3 px-3 py-2 text-decoration-none"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20" class="flex-shrink-0"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10"/></svg><span>Register</span></a>
+        </div>
+      </nav>
+      <div class="px-4 py-3 sidebar-border-top d-flex align-items-center gap-3">
+        <a class="social-link small text-decoration-none" href="https://github.com/rasyidridho05" target="_blank">GitHub</a>
+        <a class="social-link small text-decoration-none" href="https://www.linkedin.com/in/rasyidridho05/" target="_blank">LinkedIn</a>
+        <a class="social-link small text-decoration-none" href="https://www.instagram.com/rasyidrdh05/" target="_blank">Instagram</a>
+      </div>
+    </aside>
+
+    <main class="main-content min-vh-100">
+      <div class="container py-5" style="max-width: 1200px;">
+        <h2 class="fw-bold mb-4">Register</h2>
+        <form action="" method="post" class="w-100">
+          <div class="row g-3 g-md-4 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-bold text-accent" for="username">Name</label>
+              <input class="form-control custom-input" type="text" id="username" name="username" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-bold text-accent" for="email">Email</label>
+              <input class="form-control custom-input" type="email" id="email" name="email" required />
+            </div>
+          </div>
+
+          <div class="row g-3 g-md-4 mb-3">
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-bold text-accent" for="phone">Phone Number</label>
+              <input class="form-control custom-input" type="number" id="phone" name="phone" required />
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label fw-bold text-accent" for="birthdate">Birthdate</label>
+              <input class="form-control custom-input" type="date" id="birthdate" name="birthdate" required />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-bold text-accent" for="address">Address</label>
+            <textarea class="form-control custom-input" name="address" id="address" rows="3"></textarea>
+          </div>
+
+          <fieldset class="mb-3">
+            <legend class="form-label fw-bold text-accent fs-6">Gender</legend>
+            <div class="d-flex align-items-center gap-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="gender-male" name="gender" value="Male" required />
+                <label class="form-check-label" for="gender-male">Male</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" id="gender-female" name="gender" value="Female" required />
+                <label class="form-check-label" for="gender-female">Female</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="mb-4">
+            <label class="form-label fw-bold text-accent" for="password">Password</label>
+            <input class="form-control custom-input" type="password" id="password" name="password" required />
+          </div>
+
+          <input class="btn btn-accent" type="submit" value="Register" />
+        </form>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const sb = document.getElementById("sidebar");
+      const ov = document.getElementById("overlay");
+      const btn = document.getElementById("menu-btn");
+      function toggle(open) {
+        sb.classList.toggle("open", open);
+        ov.classList.toggle("d-none", !open);
+      }
+      btn.addEventListener("click", () => toggle(!sb.classList.contains("open")));
+      ov.addEventListener("click", () => toggle(false));
+    </script>
+  </body>
+</html>
