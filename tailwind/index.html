@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MainPS - Tailwind</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100">
+
+  <!-- Navbar -->
+  <nav class="bg-slate-900 border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between">
+      <a href="#" class="text-xl font-extrabold tracking-wide text-indigo-400">MainPS</a>
+      <ul class="flex space-x-6 text-sm font-medium">
+        <li><a href="#" class="text-white hover:text-indigo-400 transition">Beranda</a></li>
+        <li><a href="#fitur" class="text-slate-400 hover:text-white transition">Fasilitas</a></li>
+        <li><a href="#kontak" class="text-slate-400 hover:text-white transition">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="py-20 text-center bg-gradient-to-b from-slate-900 to-slate-950 px-4">
+    <div class="max-w-3xl mx-auto">
+      <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-4">
+        Mabar Santai Bareng Teman
+      </h1>
+      <p class="text-lg text-slate-400 mb-8">
+        Tempat rental PS4 dan PS5 yang nyaman dengan TV besar, game update terbaru, dan harga ramah mahasiswa.
+      </p>
+      <a
+        href="#fitur"
+        class="inline-block bg-indigo-600 text-white text-base font-semibold px-8 py-3 rounded-full shadow-lg shadow-indigo-600/30 hover:bg-indigo-500 transition"
+      >
+        Lihat Fasilitas
+      </a>
+    </div>
+  </header>
+
+  <!-- Section Konten / Fasilitas -->
+  <section id="fitur" class="py-16 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center text-white mb-10">Fasilitas Kami</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center hover:border-indigo-500 transition">
+          <h3 class="text-xl font-bold text-indigo-400 mb-2">TV Besar &amp; Nyaman</h3>
+          <p class="text-slate-400">
+            Setiap bilik dilengkapi Smart TV 43–50 inch dan sofa empuk biar main makin betah.
+          </p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center hover:border-indigo-500 transition">
+          <h3 class="text-xl font-bold text-indigo-400 mb-2">Game Update Terbaru</h3>
+          <p class="text-slate-400">
+            Tersedia FC 25, eFootball, Mortal Kombat, GTA V, dan banyak game multiplayer lainnya.
+          </p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-center hover:border-indigo-500 transition">
+          <h3 class="text-xl font-bold text-indigo-400 mb-2">Camilan &amp; Minuman</h3>
+          <p class="text-slate-400">
+            Bisa pesan kopi, es teh, mie instan, dan snack ringan langsung dari tempat duduk.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak" class="bg-slate-900 border-t border-slate-800 text-center py-6 mt-8 px-4">
+    <p class="font-semibold text-white mb-1">MainPS — Rental &amp; Gaming Space</p>
+    <p class="text-sm text-slate-500">&copy; 2026 Azka Shulhan Auladi. Dibuat dengan Tailwind CSS.</p>
+  </footer>
+
+</body>
+</html>
