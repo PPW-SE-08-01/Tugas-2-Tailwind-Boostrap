@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Jelajahi destinasi alam dan budaya pilihan di Banyumas, Jawa Tengah."
+    />
+    <meta name="theme-color" content="#102a43" />
+    <title>Jelajah Banyumas — Temukan Cerita di Jawa Tengah</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['DM Sans', 'Segoe UI', 'sans-serif'],
+              display: ['Playfair Display', 'Georgia', 'serif'],
+            },
+            colors: {
+              jb: {
+                950: '#102a43',
+                900: '#163d5a',
+                800: '#1d4e73',
+                700: '#2563a4',
+                600: '#3678b8',
+                100: '#e8f1f8',
+                50: '#f3f7fb',
+                muted: '#50677b',
+                border: '#d8e3ec',
+                surface: '#f8fafc',
+              },
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <body id="top" class="min-h-screen flex flex-col bg-jb-surface text-[#21384e] font-sans antialiased">
+    <header class="bg-jb-950 relative z-20">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-8 border-b border-[#d6e8f7]/15">
+        <div class="min-h-[80px] md:min-h-[92px] flex items-center justify-between gap-4">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-white shrink-0" aria-label="Jelajah Banyumas, beranda">
+            <span class="grid w-[39px] h-[39px] place-items-center rounded-full bg-jb-100 text-jb-900" aria-hidden="true">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <path d="M4 25.5 13 11l5.2 8 3.8-5.5L32 29H4v-3.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="m4 29 9.2-8 5.2 4 5.1-5 8.5 9H4Z" fill="currentColor" opacity=".35" />
+                <circle cx="26.5" cy="9.5" r="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="grid leading-none gap-0.5">
+              <strong class="font-display text-[20px] tracking-tight">Jelajah</strong>
+              <span class="text-[9px] font-bold tracking-[2.1px]">BANYUMAS</span>
+            </span>
+          </a>
+
+          <button
+            id="menuToggle"
+            type="button"
+            class="md:hidden p-2 rounded border border-[#d6e8f7]/30 text-[#d6e8f7] hover:text-white"
+            aria-label="Toggle navigasi"
+            aria-expanded="false"
+            aria-controls="mainNav"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <nav class="hidden md:flex items-center gap-7 lg:gap-10" aria-label="Navigasi utama">
+            <a href="index.html" aria-current="page" class="text-[13px] font-semibold text-white">Beranda</a>
+            <a href="destinasi.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Destinasi</a>
+            <a href="tentang.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Tentang Banyumas</a>
+            <a href="rencana-kunjungan.html" class="text-[13px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">Rencana kunjungan</a>
+          </nav>
+        </div>
+
+        <nav id="mainNav" class="hidden md:hidden pb-4 flex flex-col gap-3" aria-label="Navigasi mobile">
+          <a href="index.html" aria-current="page" class="text-sm font-semibold text-white">Beranda</a>
+          <a href="destinasi.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Destinasi</a>
+          <a href="tentang.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Tentang Banyumas</a>
+          <a href="rencana-kunjungan.html" class="text-sm font-semibold text-[#d6e8f7] hover:text-white">Rencana kunjungan</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section
+        class="relative min-h-[600px] md:min-h-[660px] flex items-center overflow-hidden bg-jb-950 bg-cover bg-[position:57%_center] md:bg-[position:center_46%]"
+        style="background-image: linear-gradient(90deg, rgba(12,35,59,0.88) 0%, rgba(12,35,59,0.68) 43%, rgba(12,35,59,0.2) 100%), linear-gradient(0deg, rgba(12,35,59,0.38), transparent 50%), url('images/menara-teratai-hero.jpg');"
+        aria-label="Menara Teratai di Banyumas"
+      >
+        <div class="relative w-full max-w-[1200px] mx-auto px-5 md:px-8 min-h-[600px] md:min-h-[660px] flex items-center py-16 md:py-24">
+          <div class="max-w-[680px]">
+            <p class="flex items-center gap-2.5 text-[#d6e8f7] text-[10px] font-extrabold tracking-[1.8px] uppercase mb-4">
+              <span class="w-[7px] h-[7px] rounded-full bg-[#84b9e6] inline-block"></span>
+              TEMUKAN CERITA DI JAWA TENGAH
+            </p>
+            <h1 class="font-display text-[42px] sm:text-[56px] lg:text-[70px] font-medium leading-[1.04] tracking-[-2px] lg:tracking-[-3px] text-[#fbfaf6] mb-5">
+              Sejenak pergi,<br />
+              <span class="text-[#a9d2f2] italic">selamanya terkenang.</span>
+            </h1>
+            <p class="max-w-[460px] text-[#fbfaf6]/85 text-[14px] md:text-[15px] leading-[1.8] mb-7">
+              Dari sejuknya kaki Gunung Slamet sampai hangatnya budaya lokal,
+              Banyumas selalu punya alasan untuk dijelajahi.
+            </p>
+            <div class="flex flex-wrap items-center gap-5">
+              <a
+                href="destinasi.html"
+                class="inline-flex items-center justify-center gap-3 min-h-[48px] px-5 rounded-[5px] bg-jb-600 hover:bg-jb-700 text-white text-[13px] font-bold transition hover:-translate-y-0.5"
+              >
+                Jelajahi destinasi <span aria-hidden="true">↘</span>
+              </a>
+              <a
+                href="tentang.html"
+                class="inline-flex items-center gap-2 text-[#fbfaf6] hover:text-[#a9d2f2] text-[13px] font-semibold transition-colors"
+              >
+                Kenali Banyumas <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <div class="flex items-center gap-2.5 mt-10 text-[#fbfaf6]/80 text-[11px]">
+              <span class="text-[#b7d6ef] text-[13px] tracking-[2px]" aria-hidden="true">★★★★★</span>
+              <span>Temukan sudut favoritmu di Banyumas</span>
+            </div>
+          </div>
+
+          <div class="hidden sm:flex absolute top-7 right-8 items-center gap-2.5 px-4 py-3 border border-white/65 rounded bg-[#fafaf3]/90 text-jb-900 backdrop-blur-md">
+            <span class="text-xl leading-none" aria-hidden="true">⌖</span>
+            <span>
+              <strong class="block text-xs">Banyumas</strong>
+              <small class="block text-[10px] text-jb-muted">Jawa Tengah, Indonesia</small>
+            </span>
+          </div>
+
+          <div class="absolute bottom-6 left-5 md:left-8 right-16 flex items-center justify-between text-white text-[11px]">
+            <span class="font-bold tracking-[1px]">01 / 06</span>
+            <span class="hidden md:inline">Ruang untuk menemukan hal baru</span>
+          </div>
+
+          <a
+            href="tentang.html"
+            aria-label="Kenali Banyumas"
+            class="hidden md:grid absolute bottom-5 right-8 w-[35px] h-[35px] place-items-center rounded-full border border-jb-border/70 text-white hover:bg-white/15 transition-colors"
+          >
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Destinasi Pilihan -->
+      <section class="py-16 md:py-24 bg-jb-surface">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-jb-700 text-[10px] font-extrabold tracking-[1.8px] uppercase mb-3">PILIHAN UNTUK PERJALANANMU</p>
+              <h2 class="font-display text-[32px] md:text-[46px] font-medium leading-[1.12] tracking-[-1.2px] text-jb-950 mb-3">Mulai dari tempat istimewa</h2>
+              <p class="text-jb-muted text-[13.5px] leading-[1.8] max-w-[520px]">Empat ide singkat untuk mengenal alam dan cerita Banyumas.</p>
+            </div>
+            <a href="destinasi.html" class="inline-flex items-center gap-2 text-jb-700 hover:text-jb-900 text-[13px] font-semibold whitespace-nowrap md:mb-2 transition-colors">
+              Lihat semua destinasi <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <article class="group flex flex-col border border-jb-border rounded-[6px] bg-white overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(16,42,67,0.12)]">
+              <div class="relative h-[196px] overflow-hidden bg-jb-100">
+                <img src="images/baturraden.jpg" alt="Pemandangan kawasan wisata Baturraden" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-2.5 py-1.5 rounded-[3px] bg-jb-100 text-jb-800 text-[10px] font-bold">Wisata · Alam</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <p class="text-[11px] text-jb-muted mb-1.5"><span aria-hidden="true">⌖</span> Kecamatan Baturraden</p>
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Lokawisata Baturraden</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted mb-4 flex-1">Kawasan wisata di lereng Gunung Slamet dengan suasana sejuk dan beragam daya tarik alam.</p>
+                <a href="detail.html?tipe=wisata&slug=baturraden" class="self-start inline-flex items-center justify-center min-h-[38px] px-4 rounded-[5px] border border-jb-600 text-jb-800 hover:bg-jb-50 text-[12px] font-bold transition-colors">Lihat Detail</a>
+              </div>
+            </article>
+
+            <article class="group flex flex-col border border-jb-border rounded-[6px] bg-white overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(16,42,67,0.12)]">
+              <div class="relative h-[196px] overflow-hidden bg-jb-100">
+                <img src="images/curug-jenggala.jpg" alt="Curug Jenggala" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-2.5 py-1.5 rounded-[3px] bg-jb-100 text-jb-800 text-[10px] font-bold">Wisata · Alam</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <p class="text-[11px] text-jb-muted mb-1.5"><span aria-hidden="true">⌖</span> Dusun Kalipagu</p>
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Curug Jenggala</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted mb-4 flex-1">Air terjun yang dikelilingi hutan pinus, cocok untuk menikmati suasana alam yang asri.</p>
+                <a href="detail.html?tipe=wisata&slug=curug-jenggala" class="self-start inline-flex items-center justify-center min-h-[38px] px-4 rounded-[5px] border border-jb-600 text-jb-800 hover:bg-jb-50 text-[12px] font-bold transition-colors">Lihat Detail</a>
+              </div>
+            </article>
+
+            <article class="group flex flex-col border border-jb-border rounded-[6px] bg-white overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(16,42,67,0.12)]">
+              <div class="relative h-[196px] overflow-hidden bg-jb-100">
+                <img src="images/telaga-sunyi.jpg" alt="Telaga Sunyi" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-2.5 py-1.5 rounded-[3px] bg-jb-100 text-jb-800 text-[10px] font-bold">Wisata · Alam</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <p class="text-[11px] text-jb-muted mb-1.5"><span aria-hidden="true">⌖</span> Kawasan Baturraden</p>
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Telaga Sunyi</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted mb-4 flex-1">Temukan ketenangan di telaga berair jernih yang tersembunyi di antara pepohonan.</p>
+                <a href="detail.html?tipe=wisata&slug=telaga-sunyi" class="self-start inline-flex items-center justify-center min-h-[38px] px-4 rounded-[5px] border border-jb-600 text-jb-800 hover:bg-jb-50 text-[12px] font-bold transition-colors">Lihat Detail</a>
+              </div>
+            </article>
+
+            <article class="group flex flex-col border border-jb-border rounded-[6px] bg-white overflow-hidden transition hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(16,42,67,0.12)]">
+              <div class="relative h-[196px] overflow-hidden bg-jb-100">
+                <img src="images/curug-cipendok.jpg" alt="Curug Cipendok" loading="lazy" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" />
+                <span class="absolute top-3 left-3 px-2.5 py-1.5 rounded-[3px] bg-jb-100 text-jb-800 text-[10px] font-bold">Wisata · Alam</span>
+              </div>
+              <div class="p-4 flex flex-col flex-1">
+                <p class="text-[11px] text-jb-muted mb-1.5"><span aria-hidden="true">⌖</span> Kecamatan Cilongok</p>
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Curug Cipendok</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted mb-4 flex-1">Air terjun tinggi dengan panorama hutan yang sejuk di lereng Gunung Slamet.</p>
+                <a href="detail.html?tipe=wisata&slug=curug-cipendok" class="self-start inline-flex items-center justify-center min-h-[38px] px-4 rounded-[5px] border border-jb-600 text-jb-800 hover:bg-jb-50 text-[12px] font-bold transition-colors">Lihat Detail</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kuliner Khas -->
+      <section class="py-16 md:py-24 bg-jb-50">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="text-jb-700 text-[10px] font-extrabold tracking-[1.8px] uppercase mb-3">RASA KHAS BANYUMAS</p>
+              <h2 class="font-display text-[32px] md:text-[46px] font-medium leading-[1.12] tracking-[-1.2px] text-jb-950 mb-3">Jangan pulang sebelum mencicipi</h2>
+              <p class="text-jb-muted text-[13.5px] leading-[1.8] max-w-[520px]">Kenali Banyumas lewat sajian yang akrab di meja dan cerita lokal.</p>
+            </div>
+            <a href="destinasi.html?kategori=kuliner" class="inline-flex items-center gap-2 text-jb-700 hover:text-jb-900 text-[13px] font-semibold whitespace-nowrap md:mb-2 transition-colors">
+              Lihat Semua Kuliner <span aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <article class="border border-jb-border rounded-[6px] bg-white overflow-hidden">
+              <div class="h-[210px] overflow-hidden bg-jb-100">
+                <img src="images/mendoan.jpg" alt="Tempe mendoan dengan cabai di atas alas daun pisang" loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4">
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Tempe mendoan</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted">Tempe berbalut adonan tipis yang digoreng setengah matang, paling nikmat disantap hangat dengan sambal kecap.</p>
+              </div>
+            </article>
+
+            <article class="border border-jb-border rounded-[6px] bg-white overflow-hidden">
+              <div class="h-[210px] overflow-hidden bg-jb-100">
+                <img src="images/soto-sokaraja.jpg" alt="Semangkuk soto Sokaraja dengan kuah dan pelengkap" loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4">
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Sroto Sokaraja</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted">Sajian khas Sokaraja dengan ketupat, sambal kacang, tauge, dan kerupuk.</p>
+              </div>
+            </article>
+
+            <article class="border border-jb-border rounded-[6px] bg-white overflow-hidden">
+              <div class="h-[210px] overflow-hidden bg-jb-100">
+                <img src="images/getuk-goreng.jpg" alt="Getuk goreng khas Sokaraja dalam sebuah tampah" loading="lazy" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-4">
+                <h3 class="font-display text-[20px] font-medium text-jb-900 mb-2">Getuk goreng</h3>
+                <p class="text-[12.5px] leading-[1.65] text-jb-muted">Olahan singkong manis dari Sokaraja yang digoreng hingga bagian luarnya kecokelatan.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Budaya Section -->
+      <section class="py-16 md:py-20 bg-jb-950">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7">
+            <p class="text-[#b7d6ef] text-[10px] font-extrabold tracking-[1.8px] uppercase mb-3">LEBIH DARI SEKADAR PERJALANAN</p>
+            <h2 class="font-display text-[34px] md:text-[52px] font-medium leading-[1.12] tracking-[-1.4px] text-[#f8f7ed]">
+              Kenali keramahan dan<br />
+              <span class="text-[#a9d2f2] italic">cerita Banyumas.</span>
+            </h2>
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-[#d1e0ed] text-[14px] leading-[1.8] mb-6">
+              Dari bahasa ngapak yang khas hingga kesenian lengger dan ebeg,
+              Banyumas punya warisan budaya yang hidup berdampingan dengan
+              keseharian warganya.
+            </p>
+            <a href="tentang.html" class="inline-flex items-center gap-3 min-h-[46px] px-5 rounded-[5px] bg-jb-600 hover:bg-jb-700 text-white text-[13px] font-bold transition hover:-translate-y-0.5">
+              Tentang Banyumas <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Section -->
+      <section class="py-12 md:py-14 bg-[#e7f0f8]">
+        <div class="max-w-[1200px] mx-auto px-5 md:px-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p class="text-jb-700 text-[10px] font-extrabold tracking-[1.8px] uppercase mb-2">WAKTUNYA MENJELAJAH</p>
+            <h2 class="font-display text-[28px] md:text-[38px] font-medium tracking-[-1px] text-jb-950 mb-2">Satu perjalanan, banyak cerita.</h2>
+            <p class="text-jb-muted text-[13.5px] leading-[1.7]">Pilih tempat yang ingin dikunjungi dan mulai rencanakan harimu.</p>
+          </div>
+          <a href="destinasi.html" class="self-start md:self-center inline-flex items-center gap-3 min-h-[46px] px-5 rounded-[5px] bg-jb-600 hover:bg-jb-700 text-white text-[13px] font-bold whitespace-nowrap transition hover:-translate-y-0.5">
+            Temukan destinasi <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bg-jb-950 text-[#d1e0ed]">
+      <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+        <div class="min-h-[102px] py-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#d6e8f7]/15">
+          <a href="index.html" class="inline-flex items-center gap-2.5 text-white">
+            <span class="grid w-[39px] h-[39px] place-items-center rounded-full bg-jb-100 text-jb-900" aria-hidden="true">
+              <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                <path d="M4 25.5 13 11l5.2 8 3.8-5.5L32 29H4v-3.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" />
+                <path d="m4 29 9.2-8 5.2 4 5.1-5 8.5 9H4Z" fill="currentColor" opacity=".35" />
+                <circle cx="26.5" cy="9.5" r="3" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="grid leading-none gap-0.5">
+              <strong class="font-display text-[20px] tracking-tight">Jelajah</strong>
+              <span class="text-[9px] font-bold tracking-[2.1px]">BANYUMAS</span>
+            </span>
+          </a>
+          <p class="text-[12px] text-[#d1e0ed]">Ruang kecil untuk merencanakan perjalanan besar.</p>
+          <a href="#top" class="inline-flex items-center gap-2 text-[12px] font-semibold text-[#d6e8f7] hover:text-white transition-colors">
+            Kembali ke atas <span aria-hidden="true">↑</span>
+          </a>
+        </div>
+        <div class="py-4 flex flex-col sm:flex-row justify-between gap-2 text-[11px] text-[#a9bfd2]">
+          <span>© <span class="js-year">2026</span> Jelajah Banyumas</span>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="kredit-foto.html" class="text-[#d1e0ed] hover:text-white underline underline-offset-2">Kredit foto</a>
+            <span>Dibuat dengan rasa ingin tahu.</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById('menuToggle')?.addEventListener('click', function () {
+        const nav = document.getElementById('mainNav')
+        const expanded = this.getAttribute('aria-expanded') === 'true'
+        this.setAttribute('aria-expanded', String(!expanded))
+        nav.classList.toggle('hidden')
+      })
+      document.querySelectorAll('.js-year').forEach((el) => {
+        el.textContent = new Date().getFullYear()
+      })
+    </script>
+  </body>
+</html>
